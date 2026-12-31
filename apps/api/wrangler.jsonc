@@ -1,4 +1,5 @@
 {
+  "preview_urls": false,
   // LOCAL ONLY. UUID is a placeholder, not a production D1 database ID.
   // The API has no authentication: DO NOT deploy publicly.
   "name": "trade-court-local",
