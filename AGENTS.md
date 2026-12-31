@@ -37,3 +37,13 @@ Shortcuts (macOS/Linux): `make verify` covers 1–2 plus the isolated browser E2
 - Read README, docs/ARCHITECTURE.md, docs/ROADMAP.md first.
 - Small cohesive PRs; note risks and verification. Don't silently widen scope into auto-execution or OAuth.
 - Respect existing user work, no force pushes, no production deployments. Update documentation when contract or command changes.
+
+## 課金暴走の防止（Denial of Wallet）
+
+公開経路や従量課金処理を変更するときは、該当する項目を確認し、対象外の理由と未検証の範囲を記録する。
+
+- 独自ドメイン、既定URL、プレビュー、オリジンで認証と制限が一致するか確認する。不要な公開経路と未使用の探索対象パスは入口で拒否する。単発のアクセスで共有IPを永久遮断しない。
+- 静的配信では不要な動的処理を避ける。応答が同一と確認した公開コンテンツだけキャッシュキーを正規化する。署名、認証、検索、成果計測を壊さず、個人別応答を共有しない。
+- 高コスト処理は実行前に利用者・テナント・全体の予算を原子的に確保する。残高不足や判定不能時は有料処理を開始しない。請求通知、CPU上限、IP制限だけで総額保証としない。
+- CPU時間、入力サイズ、AI出力、同時実行、再試行、ジョブの連鎖に上限を設ける。重複配送を冪等に扱い、緊急停止中は再試行や定期実行からも課金処理を開始しない。
+- 外部課金をモックし、上限直前・超過・並行実行・重複・停止と復旧をテストする。実データや秘密値をログに残さない。配備後の確認とコード上の確認を区別する。
